@@ -1,9 +1,45 @@
 # IT-VDH VPN
 
-Tiện ích cá nhân hỗ trợ kết nối VPN (tự động điền mã OTP Google Authenticator, hỗ trợ nhập mã QR và chia luồng theo ứng dụng) dành cho nhu cầu sử dụng nội bộ.
+Tiện ích gọn nhẹ hỗ trợ kết nối OpenVPN trên Windows với khả năng **tự động sinh & điền mã OTP Google Authenticator**, **nhập mã bằng QR Code offline** và **chia luồng VPN theo từng ứng dụng**.
 
-- Tải bản cài đặt mới nhất tại mục [Releases](https://github.com/drthanhsus/it-vdh-vpn/releases/latest).
-- Ứng dụng tự động kiểm tra phiên bản mới từ kênh phát hành này.
+- **Tải bản cài đặt mới nhất (Windows 64-bit)**: [Releases — IT-VDH VPN](https://github.com/drthanhsus/it-vdh-vpn/releases/latest)
+- Hỗ trợ Windows 10 / Windows 11 (x64).
+
+---
+
+## Tính năng nổi bật
+
+- **Kết nối 1 chạm — Tự động điền mã OTP (Google Authenticator)**:
+  - Tự sinh mã TOTP 6 số chuẩn RFC 6238 (SHA-1, chu kỳ 30 giây) ngay trên máy, tự động nối/điền mã OTP khi xác thực (hỗ trợ cả Dynamic Challenge, Static Challenge và chế độ nối `Password + OTP`).
+  - Có cơ chế chống trùng mã OTP (anti-replay) khi kết nối lại sát mốc đổi 30 giây.
+- **2 cách nhập mã Google Authenticator linh hoạt (100% offline)**:
+  - **Nhập mã Secret (Base32)** thủ công kèm xem trước mã 6 số trực tiếp.
+  - **Nhập mã QR không cần trích Secret**: hỗ trợ **Quét QR trực tiếp trên màn hình (1 bấm)**, **Chọn ảnh QR từ máy** (PNG/JPG/WEBP), hoặc **Dán ảnh chụp màn hình (`Ctrl+V`)** sau khi chụp bằng `Win+Shift+S`. Hỗ trợ cả mã QR chuẩn `otpauth://totp/...` lẫn mã QR xuất nhiều tài khoản từ điện thoại Google Authenticator (`otpauth-migration://`).
+- **Chọn ứng dụng chạy VPN (Per-App Split Tunneling)**:
+  - Chọn linh hoạt giữa **Toàn hệ thống** hoặc **Chỉ các ứng dụng đã chọn** (hỗ trợ chọn nhiều ứng dụng cùng lúc: Microsoft Edge, Google Chrome, Cốc Cốc, Brave, Firefox hoặc thêm `.exe` bất kỳ).
+  - Ở chế độ **Chỉ app đã chọn**, các ứng dụng khác trên Windows vẫn chạy mạng Wi-Fi/LAN bình thường; trình duyệt được chọn chạy trong cửa sổ tách biệt đi thẳng qua IP VPN mà không cần driver kernel bên thứ ba.
+- **Quản lý nhiều hồ sơ `.ovpn` tiện lợi**:
+  - Hỗ trợ import nhiều file `.ovpn`, kéo thả trực tiếp vào cửa sổ app để cập nhật khi hồ sơ hết hạn, chuyển đổi nhanh giữa các hồ sơ bằng nút **Switch Profile**.
+- **Tự kết nối lại & chống vòng lặp định tuyến**:
+  - Tự động chừa tuyến máy chủ VPN (`/32 net_gateway`) giúp duyệt web bằng IP VPN ổn định, tự kết nối lại khi mất mạng hoặc hết phiên, tự dọn tiến trình `openvpn.exe` khi thoát.
+- **Cài đặt All-in-One & Tự cập nhật an toàn**:
+  - Một file cài đặt duy nhất đã tích hợp sẵn **OpenVPN 2.7.10** (kèm driver TAP/DCO) và **WebView2 Runtime** (cài đặt tự động nếu máy chưa có).
+  - Tự động thông báo khi có bản cập nhật mới (có tùy chọn nhắc lại sau 1 tuần). **Cài đè / cập nhật giữ nguyên toàn bộ hồ sơ `.ovpn`, tài khoản và Google Secret đã lưu.**
+- **Giao diện gọn nhẹ & bảo mật dữ liệu cục bộ**:
+  - Khởi động siêu nhẹ, giao diện Sáng / Tối / Theo hệ thống sắc nét, ẩn xuống **System Tray** chạy nền kèm hiển thị trực tiếp trạng thái kết nối (`Đã kết nối` / `Đang kết nối` / `Ngắt kết nối`).
+  - Mật khẩu và Google Secret được mã hóa cục bộ bằng **Windows DPAPI** gắn riêng theo tài khoản Windows trên máy.
+
+---
+
+## Hướng dẫn sử dụng nhanh
+
+1. **Cài đặt**: Tải file `IT-VDH-VPN-Setup-x.y.z.exe` mới nhất tại [Releases](https://github.com/drthanhsus/it-vdh-vpn/releases/latest) và chạy cài đặt (bộ cài tự động cài OpenVPN + Driver mạng nếu máy chưa có).
+2. **Thiết lập lần đầu** (bấm biểu tượng **☰** góc trên trái):
+   - **Hồ sơ `.ovpn`**: Chọn hoặc kéo thả file `.ovpn` vào cửa sổ app.
+   - **Tài khoản VPN**: Nhập Username, Password và bật tùy chọn nối `Password + OTP` nếu máy chủ yêu cầu.
+   - **Mã OTP Google**: Chọn **Nhập mã Secret** hoặc chuyển sang tab **Nhập mã QR** để quét/chọn ảnh QR.
+   - *(Tùy chọn)* **Ứng dụng chạy VPN**: Giữ mặc định **Toàn hệ thống** hoặc chuyển sang **Chỉ app đã chọn** nếu chỉ muốn Edge/Chrome chạy VPN.
+3. **Kết nối**: Bấm **Connect** trên màn hình chính. Bấm dấu **`_`** để thu gọn chạy nền dưới khay hệ thống (System Tray).
 
 ---
 
