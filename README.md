@@ -30,4 +30,9 @@ Tiện ích cá nhân hỗ trợ kết nối VPN (tự động điền mã OTP G
 
 ---
 
-> *Nếu tổ chức hoặc chủ sở hữu nhãn hiệu có yêu cầu điều chỉnh tên gọi, biểu tượng hoặc gỡ bỏ nội dung trên kho lưu trữ này, vui lòng liên hệ trực tiếp tác giả để được xử lý ngay lập tức.*
+## Liên hệ tác giả (Contact)
+
+Nếu tổ chức hoặc chủ sở hữu nhãn hiệu có yêu cầu điều chỉnh tên gọi, biểu tượng hoặc gỡ bỏ nội dung trên kho lưu trữ này, vui lòng liên hệ trực tiếp tác giả để được xử lý ngay lập tức:
+
+- **Tác giả**: Mr Thanh — Lương Quang Thanh
+- **Điện thoại / Zalo**: `0989 146 951`
