@@ -2,12 +2,7 @@
   "enabled": true,
   "speed_sec": 60,
   "items": [
-    {
-      "badge": "MỚI",
-      "text": "IT-VDH VPN v2.6.1 — VPN auto onclick - Hỗ trợ nhập OTP bằng QR Code",
-      "url": "https://github.com/drthanhsus/it-vdh-vpn/releases/latest"
-    },
-    {
+   {
       "badge": "HỖ TRỢ",
       "text": "Cần góp ý tính năng hoặc báo lỗi? Gửi ngay tại GitHub Issues",
       "url": "https://github.com/drthanhsus/it-vdh-vpn/issues"
