@@ -4,7 +4,7 @@
   "items": [
     {
       "badge": "MỚI",
-      "text": "IT-VDH VPN v2.6.1 — Hỗ trợ nhập OTP bằng QR Code, chọn ứng dụng chạy VPN & sửa mượt dòng tin chạy!",
+      "text": "IT-VDH VPN v2.6.1 — VPN auto onclick - Hỗ trợ nhập OTP bằng QR Code",
       "url": "https://github.com/drthanhsus/it-vdh-vpn/releases/latest"
     },
     {
