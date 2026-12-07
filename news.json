@@ -1,10 +1,10 @@
 {
   "enabled": true,
-  "speed_sec": 120,
+  "speed_sec": 40,
   "items": [
     {
       "badge": "MỚI",
-      "text": "IT-VDH VPN v2.6.0 đã hỗ trợ nhập OTP bằng QR Code & chọn từng ứng dụng chạy VPN (Edge, Chrome...)",
+      "text": "IT-VDH VPN v2.6.1 — Hỗ trợ nhập OTP bằng QR Code, chọn ứng dụng chạy VPN & sửa mượt dòng tin chạy!",
       "url": "https://github.com/drthanhsus/it-vdh-vpn/releases/latest"
     },
     {
